@@ -1,173 +1,120 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đếm ngược đến ngày 28/08/2026</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Pro Max</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+        }
 
-<!-- Apple Font Style -->
-<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
-<style>
-    :root {
-        --glass-bg: rgba(255, 255, 255, 0.08);
-        --glass-border: rgba(255, 255, 255, 0.15);
-        --text-color: #ffffff;
-        --accent: #2997ff; /* Apple Blue */
-    }
+        body {
+            background: linear-gradient(125deg, #0f172a, #4338ca, #be185d, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Inter', sans-serif;
-    }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-    body {
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: #000;
-        background-image: radial-gradient(circle at top right, #1a1a2e, #000);
-        color: var(--text-color);
-        overflow: hidden;
-    }
+        .container {
+            width: 90%; max-width: 500px; padding: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
 
-    /* Apple Glass Card */
-    .card {
-        width: 90%;
-        max-width: 700px;
-        padding: 50px;
-        border-radius: 40px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(25px);
-        -webkit-backdrop-filter: blur(25px);
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        text-align: center;
-    }
+        /* Ô nhỏ nổi bật ở đầu */
+        .range-pill { 
+            display: inline-block; 
+            background: rgba(255,255,255,0.15); 
+            padding: 6px 18px; 
+            border-radius: 50px; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+            margin-bottom: 20px; 
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
 
-    .title {
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        font-size: 0.9rem;
-        color: rgba(255, 255, 255, 0.6);
-        margin-bottom: 10px;
-    }
+        .date-info { font-size: 0.8rem; opacity: 0.7; margin-bottom: 20px; font-weight: 500; }
+        
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; }
+        .box { background: rgba(0,0,0,0.2); padding: 15px 5px; border-radius: 20px; }
+        .number { font-size: 1.5rem; font-weight: 700; }
+        .label { font-size: 0.6rem; opacity: 0.5; margin-top: 5px; text-transform: uppercase; }
 
-    .date {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin-bottom: 40px;
-    }
-
-    .countdown {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-    }
-
-    .box {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 20px 10px;
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .number {
-        font-size: 2.5rem;
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-
-    .label {
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        opacity: 0.6;
-    }
-
-    /* Apple Progress Bar */
-    .progress-container {
-        margin-top: 40px;
-    }
-
-    .progress {
-        width: 100%;
-        height: 8px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.1);
-        overflow: hidden;
-    }
-
-    .bar {
-        height: 100%;
-        width: 0%;
-        background: var(--accent);
-        box-shadow: 0 0 10px var(--accent);
-        transition: width 1s ease-in-out;
-    }
-
-    .footer {
-        margin-top: 30px;
-        font-size: 0.9rem;
-        opacity: 0.5;
-    }
-
-    @media(max-width: 600px) {
-        .countdown { grid-template-columns: repeat(2, 1fr); }
-        .card { padding: 30px; }
-    }
-</style>
+        .total-section { 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-around;
+        }
+        .total-number { font-size: 1.1rem; font-weight: 600; }
+        .total-label { font-size: 0.6rem; opacity: 0.5; margin-top: 5px; text-transform: uppercase; }
+    </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="title">Thời gian còn lại</div>
-    <div class="date">28 Tháng 08, 2026</div>
+    <div class="container">
+        <div class="range-pill">28/05/2026 - 28/08/2026</div>
+        <div id="today-display" class="date-info"></div>
 
-    <div class="countdown">
-        <div class="box"><div id="days" class="number">0</div><div class="label">Ngày</div></div>
-        <div class="box"><div id="hours" class="number">0</div><div class="label">Giờ</div></div>
-        <div class="box"><div id="minutes" class="number">0</div><div class="label">Phút</div></div>
-        <div class="box"><div id="seconds" class="number">0</div><div class="label">Giây</div></div>
+        <div class="grid">
+            <div class="box"><div id="d" class="number">0</div><div class="label">Ngày</div></div>
+            <div class="box"><div id="h" class="number">0</div><div class="label">Giờ</div></div>
+            <div class="box"><div id="m" class="number">0</div><div class="label">Phút</div></div>
+            <div class="box"><div id="s" class="number">0</div><div class="label">Giây</div></div>
+        </div>
+
+        <div class="total-section">
+            <div class="total-box"><div id="th" class="total-number">0</div><div class="total-label">Tổng Giờ</div></div>
+            <div class="total-box"><div id="tm" class="total-number">0</div><div class="total-label">Tổng Phút</div></div>
+            <div class="total-box"><div id="ts" class="total-number">0</div><div class="total-label">Tổng Giây</div></div>
+        </div>
     </div>
 
-    <div class="progress-container">
-        <div class="progress"><div id="bar" class="bar"></div></div>
-    </div>
+    <script>
+        function update() {
+            const now = new Date();
+            const target = new Date("2026-08-28T00:00:00");
+            const diff = target - now;
 
-    <div class="footer">Đếm ngược đến cột mốc quan trọng</div>
-</div>
+            document.getElementById('today-display').innerText = "Hôm nay: " + now.toLocaleDateString('vi-VN');
 
-<script>
-const start = new Date("2026-06-09T00:00:00");
-const target = new Date("2026-08-28T00:00:00");
+            if (diff > 0) {
+                document.getElementById('d').innerText = Math.floor(diff / 86400000);
+                document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000);
+                document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000);
+                document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000);
 
-function update() {
-    const now = new Date();
-    const diff = target - now;
-
-    if(diff <= 0) {
-        document.querySelector('.card').innerHTML = "<h1>Đã đến ngày 28/08/2026!</h1>";
-        return;
-    }
-
-    document.getElementById("days").textContent = Math.floor(diff / 86400000);
-    document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
-    document.getElementById("minutes").textContent = Math.floor((diff % 3600000) / 60000);
-    document.getElementById("seconds").textContent = Math.floor((diff % 60000) / 1000);
-
-    const progress = Math.min(((now - start) / (target - start)) * 100, 100);
-    document.getElementById("bar").style.width = progress + "%";
-}
-
-setInterval(update, 1000);
-update();
-</script>
-
+                document.getElementById('th').innerText = Math.floor(diff / 3600000).toLocaleString();
+                document.getElementById('tm').innerText = Math.floor(diff / 60000).toLocaleString();
+                document.getElementById('ts').innerText = Math.floor(diff / 1000).toLocaleString();
+            } else {
+                document.querySelector('.container').innerHTML = "<h1>Đã hoàn thành!</h1>";
+            }
+        }
+        setInterval(update, 1000);
+        update();
+    </script>
 </body>
 </html>
-
